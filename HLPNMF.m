@@ -9,7 +9,7 @@ function [U, V,objective] =HLPNMF(X,Options)
    D_inv = D^(-1);       
    S = D_inv * A; 
    S1=S^Options.k;
- 
+   S2=0.5*(S1+S1');
     C=zeros(Options.SampNum, Options.SelectClasses);
     for i=1:Options.SampNum
           C(i,Options.SampGnd(i))=1;
@@ -21,6 +21,7 @@ function [U, V,objective] =HLPNMF(X,Options)
           V(1:Options.SampNum,:)=  C;% 
           objective(iter)=norm(X - U * V', 'fro')^2+ Options.alpha*trace(V'*(eye(n)-S1)*V);
           U =U.*(X*V)./(U*V'*V+eps);
-          V =V.*((X'*U+Options.alpha*S1*V)./(V*U'*U+Options.alpha*V+eps));% 
+          V =V.*((X'*U+Options.alpha*S2*V)./(V*U'*U+Options.alpha*V+eps));% 
     end
 end
+
