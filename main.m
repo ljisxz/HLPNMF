@@ -17,9 +17,9 @@ clc
  LabelsRatio=0.1;
  SelectClasses=nClass; %full-size dataset as input data  
  % The values of hyperparameters in the experiments
- %dataset    PIE  MSRA25    YaleB  COIL20  AR  COIL100  MNIST Pendigits  
- %p           3     10        2       2      2    2        5     5
- %k           5      1        3       3      3    3         1    1
+ %dataset    PIE  MSRA25    YaleB  COIL20  AR  COIL100  MNIST  Palm 
+ %p           3     10        2       2      10    2        5   10    
+ %k           5      1        3       3      1     3         1    1   
  %alpha   1000    1000   1000  1000  1000   1000  1000  1000 1000 1000
   p=2;
   k=3;
@@ -46,4 +46,5 @@ clc
  
  
     
+
  
